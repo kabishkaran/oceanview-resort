@@ -1,17 +1,30 @@
-<%-- 
-    Document   : login
-    Created on : Mar 5, 2026, 3:48:16 PM
-    Author     : Kabish
---%>
-
-<%@page contentType="text/html" pageEncoding="UTF-8"%>
 <!DOCTYPE html>
 <html>
-    <head>
-        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-        <title>JSP Page</title>
-    </head>
-    <body>
-        <h1>Hello World!</h1>
-    </body>
+<head>
+
+<title>Ocean View Resort Login</title>
+
+<link rel="stylesheet" href="assets/css/style.css">
+
+</head>
+
+<body>
+
+<div class="login-box">
+
+<h2>Ocean View Resort</h2>
+
+<form action="AuthServlet" method="post">
+
+<input type="text" name="username" placeholder="Username" required>
+
+<input type="password" name="password" placeholder="Password" required>
+
+<button type="submit">Login</button>
+
+</form>
+
+</div>
+
+</body>
 </html>
