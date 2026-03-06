@@ -369,3 +369,136 @@ select.form-control{
 .btn-danger:hover{
     background:#8f1f2b;
 }
+.bill-card{
+    background:#fff;
+    padding:30px;
+    border-radius:12px;
+    box-shadow:0 8px 20px rgba(0,0,0,0.12);
+    max-width:800px;
+    margin:30px auto;
+}
+
+.bill-header{
+    text-align:center;
+    margin-bottom:25px;
+}
+
+.bill-header h1{
+    margin:0;
+    color:#1e3c72;
+}
+
+.bill-header p{
+    margin-top:8px;
+    color:#666;
+}
+
+.bill-table{
+    width:100%;
+    border-collapse:collapse;
+    margin-bottom:25px;
+}
+
+.bill-table th,
+.bill-table td{
+    border:1px solid #d9e1ea;
+    padding:12px;
+    text-align:left;
+}
+
+.bill-table th{
+    background:#f4f7fb;
+    width:35%;
+}
+
+.bill-total-row th,
+.bill-total-row td{
+    font-weight:700;
+    background:#eef4ff;
+}
+
+.btn-reset-link{
+    display:inline-block;
+    background:#e5e9ef;
+    color:#223046;
+    text-decoration:none;
+    padding:11px 18px;
+    border-radius:10px;
+    font-weight:700;
+}
+
+.btn-reset-link:hover{
+    background:#d7dde6;
+}
+
+@media print {
+    .btn-save,
+    .btn-reset-link,
+    .navbar,
+    .header,
+    .footer {
+        display:none !important;
+    }
+
+    body{
+        background:#fff;
+    }
+
+    .bill-card{
+        box-shadow:none;
+        margin:0;
+        max-width:100%;
+    }
+}
+.bill-card{
+    background:#fff;
+    padding:30px;
+    border-radius:12px;
+    box-shadow:0 8px 20px rgba(0,0,0,0.12);
+    max-width:900px;
+    margin:30px auto;
+}
+
+.bill-table{
+    width:100%;
+    border-collapse:collapse;
+    margin-bottom:25px;
+}
+
+.bill-table th,
+.bill-table td{
+    border:1px solid #d9e1ea;
+    padding:12px;
+    text-align:left;
+}
+
+.bill-table th{
+    background:#f4f7fb;
+    width:35%;
+}
+
+.action-cell {
+    text-align: center;
+}
+
+.action-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+}
+
+.btn-action {
+    padding: 6px 12px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 13px;
+    color: white;
+}
+
+.btn-view {
+    background: #3498db;
+}
+
+.btn-delete {
+    background: #e74c3c;
+}

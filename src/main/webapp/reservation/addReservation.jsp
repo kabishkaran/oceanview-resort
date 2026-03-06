@@ -1,28 +1,9 @@
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ page import="java.util.List" %>
 <%@ page import="com.oceanview.resort.model.Room" %>
-
+<%@ include file="../layout/header.jsp" %>
 <!DOCTYPE html>
 <html>
-<head>
-    <title>Add Reservation - Ocean View Resort</title>
-    <meta charset="UTF-8">
-    <link rel="stylesheet" href="<%=request.getContextPath()%>/assets/css/style.css?v=7">
-</head>
-<body>
-
-<div class="header">
-    Ocean View Resort Reservation System
-</div>
-
-<div class="navbar">
-    <a href="<%=request.getContextPath()%>/dashboard.jsp">Dashboard</a>
-    <a href="<%=request.getContextPath()%>/ReservationServlet">Add Reservation</a>
-    <a href="<%=request.getContextPath()%>/reservation/searchReservation.jsp">Search Reservation</a>
-    <a href="<%=request.getContextPath()%>/billing/bill.jsp">Billing</a>
-    <a href="<%=request.getContextPath()%>/reports/reports.jsp">Reports</a>
-    <a href="<%=request.getContextPath()%>/help.jsp">Help</a>
-</div>
 
 <%
     if (session.getAttribute("userId") == null) {
@@ -125,9 +106,7 @@
 
 </div>
 
-<div class="footer">
-    © 2026 Ocean View Resort
-</div>
+<%@ include file="../layout/footer.jsp" %>
 
 <script>
     async function lookupGuest() {
