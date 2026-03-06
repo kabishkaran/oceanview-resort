@@ -33,11 +33,26 @@ public class ReservationServlet extends HttpServlet {
             return;
         }
 
+        String action = request.getParameter("action");
         String reservationNoParam = request.getParameter("reservationNo");
         String msg = request.getParameter("msg");
         String error = request.getParameter("error");
 
-        if (reservationNoParam != null && !reservationNoParam.trim().isEmpty()) {
+        // LIST ALL RESERVATIONS
+        if ("list".equalsIgnoreCase(action)) {
+            List<ReservationViewModel> reservations = service.getAllReservations();
+
+            request.setAttribute("reservations", reservations);
+            request.setAttribute("msg", msg);
+            request.setAttribute("error", error);
+
+            request.getRequestDispatcher("/reservation/reservationDetails.jsp")
+                    .forward(request, response);
+            return;
+        }
+
+        // VIEW ONE RESERVATION
+        if ("view".equalsIgnoreCase(action) && reservationNoParam != null) {
             ReservationViewModel reservation = service.getReservation(reservationNoParam);
 
             if (reservation == null) {
@@ -46,11 +61,47 @@ public class ReservationServlet extends HttpServlet {
                 request.setAttribute("reservation", reservation);
             }
 
-            request.getRequestDispatcher("/reservation/reservationDetails.jsp")
-                   .forward(request, response);
+            request.setAttribute("msg", msg);
+            request.setAttribute("error", error);
+
+            request.getRequestDispatcher("/reservation/viewReservation.jsp")
+                    .forward(request, response);
             return;
         }
 
+        // CANCEL RESERVATION
+        if ("cancel".equalsIgnoreCase(action) && reservationNoParam != null) {
+            ReservationService.Result result = service.cancelReservation(reservationNoParam);
+
+            if (result.success) {
+                response.sendRedirect(request.getContextPath()
+                        + "/ReservationServlet?action=list&msg="
+                        + URLEncoder.encode(result.message, "UTF-8"));
+            } else {
+                response.sendRedirect(request.getContextPath()
+                        + "/ReservationServlet?action=list&error="
+                        + URLEncoder.encode(result.message, "UTF-8"));
+            }
+            return;
+        }
+
+        // DELETE RESERVATION
+        if ("delete".equalsIgnoreCase(action) && reservationNoParam != null) {
+            ReservationService.Result result = service.deleteReservation(reservationNoParam);
+
+            if (result.success) {
+                response.sendRedirect(request.getContextPath()
+                        + "/ReservationServlet?action=list&msg="
+                        + URLEncoder.encode(result.message, "UTF-8"));
+            } else {
+                response.sendRedirect(request.getContextPath()
+                        + "/ReservationServlet?action=list&error="
+                        + URLEncoder.encode(result.message, "UTF-8"));
+            }
+            return;
+        }
+
+        // DEFAULT: LOAD ADD RESERVATION PAGE
         String generatedReservationNo = reservationDAO.generateReservationNo();
         List<Room> rooms = roomDAO.getAvailableRooms();
 
@@ -60,7 +111,7 @@ public class ReservationServlet extends HttpServlet {
         request.setAttribute("error", error);
 
         request.getRequestDispatcher("/reservation/addReservation.jsp")
-               .forward(request, response);
+                .forward(request, response);
     }
 
     @Override
@@ -82,6 +133,43 @@ public class ReservationServlet extends HttpServlet {
             return;
         }
 
+        String action = request.getParameter("action");
+
+        // UPDATE RESERVATION
+        if ("update".equalsIgnoreCase(action)) {
+            String reservationNo = request.getParameter("reservationNo");
+            String checkIn = request.getParameter("checkInDate");
+            String checkOut = request.getParameter("checkOutDate");
+
+            int roomId;
+            try {
+                roomId = Integer.parseInt(request.getParameter("roomId"));
+            } catch (Exception e) {
+                roomId = -1;
+            }
+
+            ReservationService.Result result = service.updateReservation(
+                    reservationNo,
+                    roomId,
+                    checkIn,
+                    checkOut
+            );
+
+            if (result.success) {
+                response.sendRedirect(request.getContextPath()
+                        + "/ReservationServlet?action=list&msg="
+                        + URLEncoder.encode(result.message, "UTF-8"));
+            } else {
+                response.sendRedirect(request.getContextPath()
+                        + "/ReservationServlet?action=view&reservationNo="
+                        + URLEncoder.encode(reservationNo, "UTF-8")
+                        + "&error="
+                        + URLEncoder.encode(result.message, "UTF-8"));
+            }
+            return;
+        }
+
+        // CREATE RESERVATION
         String reservationNo = request.getParameter("reservationNo");
         String fullName = request.getParameter("fullName");
         String address = request.getParameter("address");
@@ -91,7 +179,7 @@ public class ReservationServlet extends HttpServlet {
         String checkInDate = request.getParameter("checkInDate");
         String checkOutDate = request.getParameter("checkOutDate");
 
-        int roomId = -1;
+        int roomId;
         try {
             roomId = Integer.parseInt(roomIdStr);
         } catch (Exception e) {
@@ -111,15 +199,13 @@ public class ReservationServlet extends HttpServlet {
         );
 
         if (result.success) {
-            response.sendRedirect(
-                    request.getContextPath() + "/ReservationServlet?msg=" +
-                    URLEncoder.encode(result.message, "UTF-8")
-            );
+            response.sendRedirect(request.getContextPath()
+                    + "/ReservationServlet?msg="
+                    + URLEncoder.encode(result.message, "UTF-8"));
         } else {
-            response.sendRedirect(
-                    request.getContextPath() + "/ReservationServlet?error=" +
-                    URLEncoder.encode(result.message, "UTF-8")
-            );
+            response.sendRedirect(request.getContextPath()
+                    + "/ReservationServlet?error="
+                    + URLEncoder.encode(result.message, "UTF-8"));
         }
     }
 }
