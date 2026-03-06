@@ -67,6 +67,13 @@
     <% } %>
 
     <div class="card">
+        <div class="card-icon">❓</div>
+        <h3>Help</h3>
+        <p>See guidance for staff on how to use the reservation system.</p>
+        <a class="btn" href="<%=request.getContextPath()%>/help.jsp">Open</a>
+    </div>
+
+    <div class="card">
         <div class="card-icon">🚪</div>
         <h3>Logout</h3>
         <p>Safely end the current session and return to the login page.</p>

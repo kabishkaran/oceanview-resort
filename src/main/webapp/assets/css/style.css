@@ -502,3 +502,78 @@ select.form-control{
 .btn-delete {
     background: #e74c3c;
 }
+
+.page-header{
+    background:#ffffff;
+    border-radius:10px;
+    padding:18px 22px;
+    margin-bottom:20px;
+    box-shadow:0 2px 8px rgba(0,0,0,0.08);
+}
+
+.page-header-left{
+    display:flex;
+    align-items:center;
+    gap:14px;
+}
+
+.page-icon{
+    font-size:28px;
+    background:#eef4ff;
+    padding:10px 12px;
+    border-radius:8px;
+}
+
+.page-title{
+    margin:0;
+    font-size:22px;
+}
+
+.page-subtitle{
+    margin:4px 0 0 0;
+    font-size:13px;
+    color:#666;
+}
+.help-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:20px;
+}
+
+.help-card{
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 2px 8px rgba(0,0,0,0.08);
+    transition:0.2s;
+}
+
+.help-card:hover{
+    transform:translateY(-4px);
+    box-shadow:0 6px 16px rgba(0,0,0,0.12);
+}
+
+.help-icon{
+    font-size:28px;
+    margin-bottom:10px;
+}
+
+.help-card h3{
+    margin:5px 0 10px 0;
+    font-size:18px;
+}
+
+.help-card p{
+    color:#666;
+    font-size:14px;
+    margin-bottom:10px;
+}
+
+.help-card ul{
+    padding-left:18px;
+    color:#444;
+}
+
+.help-card li{
+    margin-bottom:5px;
+}
